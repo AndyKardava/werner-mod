@@ -1,0 +1,253 @@
+﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+
+focus_tree = {
+	id = wernerborea_tree
+	
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = WRN
+		}
+	}
+	
+
+	default = no
+
+	continuous_focus_position = { x = 20 y = 1000 }
+		focus = {
+		id = Wernerism_On_The_World_Stage
+		icon = GFX_wernerism_on_the_world_stage
+
+		x = 15
+		y = 0
+
+		offset = {
+			x = -10
+			y = 0
+		}
+		prerequisite = {}
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 100
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = All_Hail_The_Chief
+		icon = GFX_werner_chief
+		
+
+		x = 15
+		y = 1
+		prerequisite = {focus = Wernerism_On_The_World_Stage}
+		offset = {
+			x = -10
+			y = 0
+		}
+		cost = 5
+			mutually_exclusive = {
+			focus = The_Brother_Wladimir
+		}
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.2
+			}
+			add_political_power = 50
+			add_stability = 0.1
+		}
+	}
+	
+	focus = {
+		id = The_Brother_Wladimir
+		icon = GFX_werner_chief
+		
+
+		x = 17
+		y = 1
+		mutually_exclusive = {
+			focus = All_Hail_The_Chief
+		}
+		prerequisite = {focus = Wernerism_On_The_World_Stage}
+		offset = {
+			x = -10
+			y = 0
+		}
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.3
+			}
+			add_political_power = 50
+			add_stability = -0.1
+		}
+	}
+	focus = {
+		id = Purge_all_trannies
+		icon = GFX_wernerism_on_the_world_stage
+
+		x = 14
+		y = 2
+
+		prerequisite = {
+			focus = All_Hail_The_Chief
+		}
+		offset = {
+			x = -10
+			y = 0
+		}
+		prerequisite = {}
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_popularity = {
+				ideology = democracy
+				popularity = -1
+			}
+			add_stability = 0.1
+		}
+	}
+	
+	focus = {
+		id = Detain_All_The_Trolls
+		icon = GFX_wernerism_on_the_world_stage
+
+		x = 16
+		y = 2
+
+		prerequisite = {
+			focus = All_Hail_The_Chief
+		}
+		offset = {
+			x = -10
+			y = 0
+		}
+		prerequisite = {}
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_popularity = {
+				ideology = neutrality
+				popularity = -1
+			}
+			add_stability = 0.1
+		}
+	}
+	focus = {
+		id = Proclaim_Victory_Over_Obsession
+		icon = GFX_wernerism_on_the_world_stage
+
+		x = 15
+		y = 3
+
+		prerequisite = {
+			focus = Detain_All_The_Trolls
+		}
+
+		prerequisite = {
+			focus = Purge_all_trannies
+		}
+		offset = {
+			x = -10
+			y = 0
+		}
+		prerequisite = {}
+		cost = 5
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+		}
+		bypass = {
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 1
+			add_war_support = 1
+		}
+	}
+}

@@ -1,0 +1,28 @@
+characters={
+		WRN_furuta_slayer={
+		name=WRN_furuta_slayer
+		portraits={
+			army={
+				small="GFX_furuta_slayer"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			allowed  = {
+				original_tag  = WRN
+			}
+			available  = {
+				not  = {
+					has_government  = communism 
+				}
+			}
+			cost  = 150.000
+			traits  = {
+				technocrat 
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+	}
+}
